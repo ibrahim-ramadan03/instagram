@@ -1,0 +1,698 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+  font-family: "DM Sans", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--app-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --app-bg: #000;
+  --text: #f5f5f5;
+  --muted: #a8a8a8;
+  --line: #262626;
+  --blue: #0095f6;
+  --surface: #121212;
+  --body-text: #eee;
+  --story-text: #e8e8e8;
+  --image-border: #202020;
+  --own-ring: #393939;
+  --footer: #555;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --app-bg: #fff;
+  --text: #262626;
+  --muted: #737373;
+  --line: #dbdbdb;
+  --surface: #f5f5f5;
+  --body-text: #262626;
+  --story-text: #262626;
+  --image-border: #dbdbdb;
+  --own-ring: #dbdbdb;
+  --footer: #8e8e8e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--app-bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.instagram-app {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 630px) 319px;
+  justify-content: center;
+  width: min(100%, 1440px);
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--app-bg);
+  color: var(--text);
+  direction: rtl;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 38px 12px 20px 20px;
+  border-left: 1px solid var(--line);
+}
+
+.wordmark {
+  margin: 0 12px 38px;
+  color: var(--text);
+  font-family: Pacifico, cursive;
+  font-size: 27px;
+  line-height: 1.5;
+  text-decoration: none;
+  direction: ltr;
+  text-align: right;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.theme-toggle {
+  margin-bottom: 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 49px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: right;
+  transition: background-color 160ms ease;
+}
+
+.nav-item:hover,
+.nav-item.is-active {
+  background: var(--surface);
+}
+
+.nav-item.is-active .nav-label {
+  font-weight: 700;
+}
+
+.nav-label {
+  font-size: 15px;
+}
+
+.nav-icon,
+.icon-button svg,
+.mobile-navigation svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+}
+
+.nav-icon-wrap {
+  position: relative;
+  display: flex;
+}
+
+.message-badge {
+  position: absolute;
+  top: -5px;
+  left: -7px;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 2px solid var(--app-bg);
+  border-radius: 50%;
+  background: #ff3040;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.nav-avatar,
+.mobile-avatar {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.more-item {
+  margin-top: auto;
+}
+
+.feed {
+  width: 100%;
+  min-width: 0;
+  padding: 28px 42px 60px;
+}
+
+.stories {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  margin-bottom: 27px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stories::-webkit-scrollbar {
+  display: none;
+}
+
+.story {
+  display: flex;
+  flex: 0 0 66px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.story-ring {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  padding: 3px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(35deg, #ffc800 5%, #ff3040 50%, #c13584 95%);
+}
+
+.story-ring.own-story {
+  background: var(--own-ring);
+}
+
+.story-ring img {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--app-bg);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.story-name {
+  width: 66px;
+  overflow: hidden;
+  color: var(--story-text);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.post {
+  width: min(100%, 470px);
+  margin-inline: auto;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 57px;
+  padding: 0 2px 10px;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-header .avatar {
+  width: 38px;
+  height: 38px;
+}
+
+.post-author,
+.profile-copy,
+.suggestion-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  text-align: right;
+}
+
+.post-author strong,
+.profile-copy strong,
+.suggestion-copy strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: right;
+}
+
+.post-author span {
+  color: var(--text);
+  font-size: 11px;
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  padding: 6px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  color: var(--muted);
+}
+
+.post-menu {
+  margin-inline-start: auto;
+}
+
+.post-menu svg {
+  width: 23px;
+  height: 23px;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+  max-height: 590px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--image-border);
+  border-radius: 2px;
+  background: var(--surface);
+  object-fit: cover;
+}
+
+.post-content {
+  padding-top: 5px;
+}
+
+.post-actions,
+.action-group {
+  display: flex;
+  align-items: center;
+}
+
+.post-actions {
+  justify-content: space-between;
+  margin-inline: -7px;
+}
+
+.action-group {
+  gap: 2px;
+}
+
+.post-actions .icon-button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.post-actions .liked {
+  color: #ff3040;
+}
+
+.post-actions .liked svg {
+  fill: #ff3040;
+}
+
+.post-actions .saved svg {
+  fill: var(--text);
+}
+
+.likes,
+.caption,
+.post-time,
+.comment {
+  margin: 0 0 7px;
+  font-size: 13px;
+}
+
+.likes {
+  font-weight: 700;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--body-text);
+}
+
+.caption strong,
+.comment strong {
+  color: var(--text);
+  direction: ltr;
+}
+
+.post-time {
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.comments:not(.comments-open) {
+  display: none;
+}
+
+.comment {
+  color: var(--body-text);
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 7px;
+}
+
+.comment-form input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.comment-form input::placeholder {
+  color: var(--muted);
+}
+
+.comment-form button,
+.suggestions-heading button,
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.comment-form button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.suggestions {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding: 42px 23px 20px 18px;
+}
+
+.profile-switch,
+.suggestion {
+  display: flex;
+  align-items: center;
+}
+
+.profile-switch {
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.profile-avatar {
+  width: 44px;
+  height: 44px;
+}
+
+.profile-copy {
+  flex: 1;
+}
+
+.profile-copy span,
+.suggestion-copy span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.suggestions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.suggestions-heading h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.suggestions-heading button {
+  color: var(--text);
+  font-size: 11px;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.suggestion {
+  gap: 10px;
+}
+
+.suggestion-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.suggestion-copy {
+  flex: 1;
+}
+
+.suggestion-copy strong {
+  font-size: 12px;
+}
+
+.suggestion .text-button {
+  font-size: 11px;
+}
+
+.text-button.following {
+  color: var(--muted);
+}
+
+.footer-note,
+.copyright {
+  color: var(--footer);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.footer-note {
+  margin: 35px 0 12px;
+}
+
+.copyright {
+  margin: 0;
+  direction: ltr;
+  text-align: right;
+}
+
+.mobile-navigation {
+  display: none;
+}
+
+@media (max-width: 1160px) {
+  .instagram-app {
+    grid-template-columns: 76px minmax(0, 630px) 270px;
+  }
+
+  .sidebar {
+    align-items: center;
+    padding: 30px 8px 18px;
+  }
+
+  .wordmark {
+    width: 38px;
+    height: 40px;
+    margin: 0 0 37px;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  .wordmark::first-letter {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+  }
+
+  .navigation {
+    width: 100%;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .more-item {
+    width: 100%;
+  }
+
+  .suggestions {
+    padding-inline: 17px;
+  }
+
+  .feed {
+    padding-inline: 30px;
+  }
+}
+
+@media (max-width: 960px) {
+  .instagram-app {
+    grid-template-columns: 76px minmax(0, 630px);
+  }
+
+  .suggestions {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .instagram-app {
+    display: block;
+    min-height: 100vh;
+    padding-bottom: 52px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .feed {
+    padding: 15px 0 30px;
+  }
+
+  .stories {
+    justify-content: flex-start;
+    gap: 13px;
+    margin-bottom: 16px;
+    padding: 0 12px 12px;
+    border-bottom: 1px solid var(--image-border);
+  }
+
+  .story,
+  .story-ring {
+    flex-basis: 60px;
+  }
+
+  .story-ring {
+    width: 60px;
+    height: 60px;
+  }
+
+  .story-name {
+    width: 60px;
+  }
+
+  .post {
+    width: 100%;
+    padding-bottom: 12px;
+    border: 0;
+  }
+
+  .post-header {
+    padding-inline: 12px;
+  }
+
+  .post-image {
+    max-height: none;
+    aspect-ratio: 1 / 1;
+  }
+
+  .post-content {
+    padding: 5px 12px 0;
+  }
+
+  .mobile-navigation {
+    position: fixed;
+    z-index: 5;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    height: 52px;
+    align-items: center;
+    justify-content: space-around;
+    border-top: 1px solid var(--line);
+    background: var(--app-bg);
+  }
+
+  .mobile-navigation button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .mobile-navigation button.is-active svg {
+    stroke-width: 2.5;
+  }
+
+  .mobile-avatar {
+    border: 1px solid var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
